@@ -1,0 +1,281 @@
+/* ==========================================================
+   1. ALTERAÇÃO DE TAMANHO (DESKTOP) - MAIOR E MAIS AMPLO
+   ========================================================== */
+
+.estoque-page {
+  background-color: #00030c;
+  min-height: 100vh;
+  padding: 30px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.categoria-bloco {
+  margin-bottom: 50px;
+  max-width: 1200px; /* AUMENTADO: De 900px para 1200px para ocupar melhor monitores grandes */
+  width: 100%;
+}
+
+.categoria-titulo {
+  color: #00a3e0;
+  font-size: 1.8rem; /* AUMENTADO slightly */
+  margin: 0 0 20px 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* CONTAINER COM ALTURA AMPLIADA E SCROLL */
+.scroll-container {
+  max-height: 420px; /* AUMENTADO: De 260px para 420px (mostra mais itens antes de rolar) */
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* Cabeçalho da Tabela */
+.tabela-header {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr 0.5fr;
+  padding: 0 24px 12px 24px;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.tabela-header span:not(:first-child) {
+  text-align: center;
+}
+
+/* Cards dos Produtos - Mais altos e espaçosos */
+.produto-card {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr 0.5fr;
+  align-items: center;
+  background-color: #e2e8f0;
+  color: #000000;
+  padding: 16px 24px; /* AUMENTADO: Mais espaçamento interno para dar imponência */
+  border-radius: 30px;
+  margin-bottom: 12px; /* AUMENTADO: Espaço entre linhas */
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+
+.produto-card:hover {
+  transform: translateX(4px); /* Efeito sutil de hover */
+}
+
+.produto-card span:not(:first-child) {
+  text-align: center;
+}
+
+.btn-editar {
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  width: 32px; /* AUMENTADO */
+  height: 32px; /* AUMENTADO */
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: transform 0.1s ease;
+  margin: 0 auto;
+}
+
+.btn-editar:hover {
+  transform: scale(1.15);
+}
+
+.bloco-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.btn-adicionar {
+  background-color: #00a3e0;
+  color: #ffffff;
+  border: none;
+  padding: 12px 36px; /* AUMENTADO */
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-adicionar:hover {
+  background-color: #0082b3;
+}
+
+/* Scrollbar fina padrão do tema */
+.scroll-container::-webkit-scrollbar { width: 6px; }
+.scroll-container::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 4px; }
+.scroll-container::-webkit-scrollbar-thumb { background: #00a3e0; border-radius: 4px; }
+
+
+/* ==========================================================
+   2. ADAPTAÇÃO PARA DISPOSITIVOS MÓVEIS (RESPONSIVIDADE)
+   ========================================================== */
+
+@media (max-width: 768px) {
+  .estoque-page {
+    padding: 15px; /* Reduz padding da página no celular */
+  }
+
+  /* Esconde o cabeçalho flat, pois os dados vão se reorganizar dentro do card */
+  .tabela-header {
+    display: none;
+  }
+
+  .scroll-container {
+    max-height: 500px; /* No mobile damos mais margem vertical livre */
+    padding-right: 0;
+  }
+
+  /* Transforma o Grid horizontal em um bloco vertical estilo "Cupom/Ficha" */
+  .produto-card {
+    grid-template-columns: 1fr; /* Uma única coluna */
+    gap: 8px;
+    padding: 16px;
+    border-radius: 16px; /* Bordas um pouco menos arredondadas para poupar espaço */
+    position: relative;
+  }
+
+  /* Estilização para identificar o que é cada dado no Mobile */
+  .produto-card span {
+    text-align: left !important;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 4px;
+  }
+
+  /* Destaca o nome do produto no topo do card */
+  .produto-card .prod-nome {
+    font-size: 1.1rem;
+    color: #4f46e5; /* Cor de destaque para o nome do modelo */
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+  }
+
+  /* Injeta rótulos automáticos antes dos valores no mobile para o usuário saber o que é o que */
+  .produto-card span:nth-child(2)::before { content: "Valor Compra: "; color: #64748b; font-weight: normal; }
+  .produto-card span:nth-child(3)::before { content: "Valor Venda: "; color: #64748b; font-weight: normal; }
+  .produto-card span:nth-child(4)::before { content: "Estoque: "; color: #64748b; font-weight: normal; }
+  .produto-card span:nth-child(5)::before { content: "Cód: "; color: #64748b; font-weight: normal; }
+
+  /* Reposiciona o botão de editar no canto superior direito do card */
+  .btn-editar {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    margin: 0;
+  }
+  
+  .bloco-footer {
+    justify-content: center; /* Centraliza o botão adicionar no mobile */
+  }
+  
+  .btn-adicionar {
+    width: 100%; /* Botão "Adicionar" vira full-width para facilitar o toque */
+    text-align: center;
+  }
+}
+/* ==========================================================
+   3. ESTILIZAÇÃO DO MODO DE EDIÇÃO INLINE (AZUL)
+   ========================================================== */
+
+/* Remove bordas e aplica o visual azul arredondado padrão do seu layout */
+.input-inline {
+  background-color: #00a3e0;
+  color: #000000;
+  border: none;
+  border-radius: 12px;
+  padding: 6px 12px;
+  width: 85%;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Alinhamento à esquerda exclusivo para o input de texto do nome */
+.input-inline.input-nome {
+  text-align: left;
+  width: 95%;
+}
+
+/* Remove as setinhas padrões de inputs numéricos */
+.input-inline::-webkit-outer-spin-button,
+.input-inline::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Agrupamento dos novos botões de ação na última coluna */
+.acoes-edicao-container {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-acao-inline {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: transform 0.1s ease;
+  padding: 0;
+}
+
+.btn-acao-inline:hover {
+  transform: scale(1.25);
+}
+
+/* Customização de cor para o lixo de exclusão inline */
+.btn-excluir-lixo {
+  font-size: 1rem;
+  filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.5));
+}
+
+/* ==========================================================
+   4. ADAPTAÇÃO DA EDIÇÃO INLINE PARA MOBILE
+   ========================================================== */
+
+@media (max-width: 768px) {
+  /* No mobile, faz os inputs azuis expandirem por inteiro no card ficha */
+  .produto-card.editando-modo {
+    padding-top: 45px; /* Abre espaço no topo do card para as ações absolutas */
+  }
+
+  .produto-card.editando-modo span {
+    border-bottom: none; /* Remove a borda divisória para acomodar os inputs */
+  }
+
+  .input-inline {
+    width: 100%;
+    text-align: right; /* Alinha o texto do input à direita para casar com o pseudo-elemento ::before */
+  }
+  
+  .input-inline.input-nome {
+    text-align: left;
+  }
+
+  /* Posiciona o grupo de salvamento e exclusão fixo no canto superior direito do bloco */
+  .produto-card.editando-modo .acoes-edicao-container {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    gap: 12px;
+  }
+}

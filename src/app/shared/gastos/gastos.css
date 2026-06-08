@@ -1,0 +1,272 @@
+.gastos-page {
+  background-color: #00030c;
+  min-height: 100vh;
+  padding: 24px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.gastos-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.gastos-titulo {
+  color: #00a3e0;
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.filtros-container {
+  display: flex;
+  gap: 10px;
+}
+
+.seletor-filtro {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.seletor-filtro .seta {
+  font-size: 0.65rem;
+  color: #555555;
+}
+
+/* ==========================================================
+   NOVO: ESTRUTURA DE SCROLL INTERNO POR BLOCO
+   ========================================================== */
+.conteudo-coluna-flex {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Define altura limite máxima para os blocos ativarem a rolagem vertical */
+.scroll-bloco-gastos {
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* Customização fina da barra de rolagem */
+.scroll-bloco-gastos::-webkit-scrollbar { width: 5px; }
+.scroll-bloco-gastos::-webkit-scrollbar-track { background: transparent; }
+.scroll-bloco-gastos::-webkit-scrollbar-thumb { background: #0077b6; border-radius: 10px; }
+
+/* Posicionamento do Filtro de Ordenação Local em cima de Variáveis */
+.filtro-ordenacao-local {
+  align-self: flex-end;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.ordenacao-alvo {
+  text-decoration: underline;
+  color: #00a3e0;
+  cursor: pointer;
+}
+
+.dashboard-gastos {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1300px;
+}
+
+.coluna-gastos {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.barra-vertical {
+  background-color: #e2f1f8;
+  color: #008be3;
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: 6px;
+  writing-mode: vertical-lr;
+  text-transform: uppercase;
+  transform: rotate(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 6px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.lista-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 230px;
+}
+
+.grid-duplo {
+  display: grid;
+  grid-template-columns: repeat(2, 220px);
+  gap: 14px 18px;
+}
+
+.gasto-card {
+  background-color: #0077b6;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-nome {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.btn-editar {
+  background-color: #ffffff;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.card-valor {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.coluna-footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 14px;
+}
+
+.full-width {
+  justify-content: flex-end;
+}
+
+.total-box {
+  background-color: #191c3d;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 8px 30px;
+  border-radius: 6px;
+  border: 1px solid #2a2d5a;
+}
+
+.btn-adicionar {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .dashboard-gastos {
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .grid-duplo {
+    grid-template-columns: 1fr;
+  }
+  
+  .filtro-ordenacao-local {
+    align-self: flex-start;
+  }
+}
+/* ==========================================================
+   6. CONTROLES E INPUTS PARA EDIÇÃO E ADIÇÃO INLINE
+   ========================================================== */
+
+.gasto-card.editando-modo {
+  background-color: #005f9e; /* Tom sutilmente diferenciado para destacar edição */
+  border: 1px dashed #00a3e0;
+}
+
+.input-inline-gasto {
+  background-color: #00a3e0;
+  color: #000000;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
+.input-inline-gasto.input-desc {
+  width: 65%;
+  font-size: 0.95rem;
+}
+
+.input-inline-gasto.input-val {
+  width: 100%;
+  font-size: 1.1rem;
+  margin-top: 4px;
+}
+
+.input-inline-gasto::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.acoes-gasto-inline {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-gasto-acao {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0;
+  transition: transform 0.1s ease;
+}
+
+.btn-gasto-acao:hover {
+  transform: scale(1.2);
+}
+
+.btn-gasto-acao.lixo {
+  font-size: 0.9rem;
+}

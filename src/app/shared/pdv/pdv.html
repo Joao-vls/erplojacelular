@@ -1,0 +1,177 @@
+<div class="pdv-page">
+  
+  <aside class="painel-config">
+    
+    <div>
+      <h2 class="secao-titulo">Produto</h2>
+      <input type="text" class="input-custom" [(ngModel)]="produtoSelecionado">
+    </div>
+
+    <div class="flex-row">
+      <div class="field-group">
+        <label>Método pagamento</label>
+        <select class="input-custom" [(ngModel)]="metodoPagamento">
+          <option value="Pix">Pix</option>
+          <option value="Crédito">Crédito</option>
+          <option value="Débito">Débito</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Parcelamento</label>
+        <select class="input-custom" [(ngModel)]="parcelamento">
+          <option value="1x">1x</option>
+          <option value="2x">2x</option>
+          <option value="3x">3x</option>
+          <option value="12x">12x</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group" style="width: 120px;">
+      <label>Quantidade</label>
+      <input type="number" class="input-custom" [(ngModel)]="quantidadeAtual" min="1">
+    </div>
+
+    <button class="btn-adicionar-outro" (click)="adicionarProduto()">
+      Adicionar outro produto
+    </button>
+
+    <div class="sacola-itens-container">
+      <h3 class="sacola-titulo">Itens na Sacola ({{ itensCarrinho().length }})</h3>
+      
+      <div class="sacola-lista">
+        @if (itensCarrinho().length === 0) {
+          <p class="sacola-vazia">Nenhum produto na sacola.</p>
+        } @else {
+          @for (item of itensCarrinho(); track $index) {
+            <div class="sacola-linha">
+              <div class="sacola-info">
+                <span class="sacola-qtd">{{ item.quantidade }}x</span>
+                <span class="sacola-nome">{{ item.produto.nome }}</span>
+              </div>
+              <div class="sacola-acoes">
+                <span class="sacola-preco">R$ {{ item.subtotal | number:'1.2-2' }}</span>
+                <button class="btn-remover-item" (click)="removerProduto($index)" title="Remover Produto">
+                  🗑️
+                </button>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+
+    <div>
+      <h2 class="secao-titulo">Cliente</h2>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="text" class="input-custom" placeholder="Nome" [(ngModel)]="clienteNome">
+        <input type="text" class="input-custom" placeholder="Data compra" [(ngModel)]="clienteData">
+        <input type="text" class="input-custom" placeholder="Endereço" [(ngModel)]="clienteEndereco">
+        <input type="text" class="input-custom" placeholder="Telefone" [(ngModel)]="clienteTelefone">
+        <input type="text" class="input-custom" placeholder="Cpf" [(ngModel)]="clienteCpf">
+      </div>
+    </div>
+
+    <div class="acoes-footer">
+      <button class="icon-btn" title="Baixar como PDF" (click)="baixarRecibo()">
+        📥
+      </button>
+      <button class="icon-btn" title="Imprimir Recibo" (click)="imprimirRecibo()">
+        🖨️
+      </button>
+      <button class="btn-salvar" (click)="salvarInformacoes()">
+        Salvar Informações
+      </button>
+    </div>
+
+  </aside>
+
+  <main class="painel-recibo-preview">
+    
+    <div class="modelo-seletor-container">
+      <span style="font-weight: bold; font-size: 1.2rem;">Modelo :</span>
+      <div class="modelo-opcoes">
+        <div class="miniatura-card mini-horiz" [class.active]="modeloRecibo() === 'horizontal'" (click)="alterarModelo('horizontal')"></div>
+        <div class="miniatura-card mini-vert" [class.active]="modeloRecibo() === 'vertical'" (click)="alterarModelo('vertical')"></div>
+        <div class="miniatura-card mini-nota" [class.active]="modeloRecibo() === 'nota'" (click)="alterarModelo('nota')"></div>
+      </div>
+    </div>
+
+    <div class="recibo-folha" [ngClass]="{
+      'layout-vertical': modeloRecibo() === 'vertical',
+      'layout-horizontal': modeloRecibo() === 'horizontal',
+      'layout-nota': modeloRecibo() === 'nota'
+    }">
+      
+      <div class="recibo-header">
+        <div class="tag-recibo">Recibo</div>
+        <div class="dados-loja">
+          <strong>Nome Loja</strong><br>
+          endereço gfgfd fgfgfg<br>
+          telefone
+        </div>
+        <div class="logo-recibo"></div>
+      </div>
+
+      <div class="bloco-info">
+        <h4>Informações vendedor</h4>
+        <div>Nome: Suporte Técnico</div>
+        <div>Cnpj: 00.000.000/0001-00</div>
+      </div>
+
+      <div class="bloco-info">
+        <h4>Informações Cliente</h4>
+        <div>Nome: {{ clienteNome() || '...' }}</div>
+        <div>Cpf: {{ clienteCpf() || '...' }}</div>
+        <div>Telefone: {{ clienteTelefone() || '...' }}</div>
+        <div>Endereço: {{ clienteEndereco() || '...' }}</div>
+      </div>
+
+      <div class="grid-itens">
+        <div class="grid-header">
+          <span>QTD</span>
+          <span>Descrição</span>
+          <span style="text-align: right; padding-right: 10px;">Valor da unidade</span>
+          <span>Valor</span>
+        </div>
+
+        @for (item of itensCarrinho(); track $index) {
+          <div class="grid-linha">
+            <span>{{ item.quantidade }}</span>
+            <span>{{ item.produto.nome }}</span>
+            <span>{{ item.valorUnitario | number:'1.2-2' }}</span>
+            <span>{{ item.subtotal | number:'1.2-2' }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="recibo-total-box">
+        <div>
+          Total<br>
+          Parcelas
+        </div>
+        <div style="text-align: right;">
+          R$ {{ valorTotalGeral() | number:'1.2-2' }}<br>
+          {{ parcelamento() }}
+        </div>
+      </div>
+
+      @if (modeloRecibo() !== 'nota') {
+        <div class="assinaturas">
+          <div class="linha-ass">Ass. Vendedor</div>
+          <div class="linha-ass">Ass. Cliente</div>
+        </div>
+      }
+
+      <div class="recibo-footer-data">
+        Data do Recibo<br>
+        {{ clienteData() | date:'dd/MM/yyyy' }}
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

@@ -1,0 +1,74 @@
+<div class="vendas-page">
+  <h2 class="vendas-titulo">Vendas</h2>
+
+  <div class="dashboard-wrapper">
+    <div class="grafico-vendas-container">
+      
+      <div class="meses-header">
+        @for (mes of dadosGrafico(); track mes.nome) {
+          <span>{{ mes.nome }}</span>
+        }
+      </div>
+
+      <div class="grade-meses">
+        @for (mes of dadosGrafico(); track mes.nome) {
+          <div class="coluna-mes-wrapper">
+            <span class="mes-label-mobile">{{ mes.nome }}</span>
+            
+            <div class="coluna-mes">
+              @for (dia of mes.dias; track dia.data) {
+                <div [className]="'dia-bloco ' + dia.classeCor">
+                  
+                  <div class="menu-suspenso-produtos">
+                    @if (dia.quantidade > 0) {
+                      <div class="tooltip-header">
+                        <span>Vendas: {{ dia.quantidade }}</span>
+                        <span class="tooltip-data">{{ dia.data | date: 'dd/MM' }}</span>
+                      </div>
+                      <ul>
+                        @for (prod of dia.produtos; track $index) {
+                          <li>{{ prod }}</li>
+                        }
+                      </ul>
+                    } @else {
+                      <div class="tooltip-header">
+                        <span class="sem-vendas">Nenhuma venda</span>
+                        <span class="tooltip-data">{{ dia.data | date: 'dd/MM' }}</span>
+                      </div>
+                    }
+                  </div>
+
+                </div>
+              }
+            </div>
+
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="painel-anos">
+      @for (ano of listaAnos(); track ano) {
+        <div 
+          class="ano-card" 
+          [class.active]="ano === anoSelecionado()"
+          (click)="alterarAno(ano)"
+        >
+          {{ ano }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="vendas-footer">
+    <div class="legenda-container">
+      <div class="legenda-item"><div class="legenda-box v-zero"></div> 0</div>
+      <div class="legenda-item"><div class="legenda-box v-ate2"></div> Até 2</div>
+      <div class="legenda-item"><div class="legenda-box v-ate5"></div> Até 5</div>
+      <div class="legenda-item"><div class="legenda-box v-ate10"></div> Até 10</div>
+      <div class="legenda-item"><div class="legenda-box v-ate14"></div> Até 14</div>
+      <div class="legenda-item"><div class="legenda-box v-mais15"></div> +15</div>
+    </div>
+    <button class="btn-detalhes">+Detalhes</button>
+  </div>
+</div>

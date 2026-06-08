@@ -1,0 +1,28 @@
+<div class="lucro-page">
+  
+  <div class="container-lucro-wrapper">
+    
+    <div class="lucro-header">
+      <h2 class="lucro-titulo">Lucro</h2>
+      
+      <div class="filtros-container">
+        <div class="seletor-filtro">
+          {{ tipoFiltro() }} <span class="seta">▼</span>
+        </div>
+        <div class="seletor-filtro">
+          {{ anoSelecionado() }} <span class="seta">▼</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grafico-wrapper">
+      <canvas 
+        baseChart
+        [data]="barChartData()"
+        [options]="barChartOptions"
+        [type]="barChartType">
+      </canvas>
+    </div>
+
+  </div>
+</div>

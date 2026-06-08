@@ -1,0 +1,112 @@
+/* ==========================================================
+   1. CONFIGURAÇÃO BASE DA PÁGINA
+   ========================================================== */
+.lucro-page {
+  background-color: #00030c; /* Fundo escuro idêntico ao dashboard */
+  min-height: 100vh;
+  padding: 24px 12px; /* Reduzido o padding lateral para dar mais espaço */
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+/* Controla o esticamento máximo - Agora configurado para 98% da tela */
+.container-lucro-wrapper {
+  width: 98%; /* 👈 Força o componente a ocupar quase a totalidade da tela */
+  max-width: 100%; /* 👈 Remove qualquer trava de pixels (como os 1600px anteriores) */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================
+   2. ESTILIZAÇÃO DO CABEÇALHO E FILTROS
+   ========================================================== */
+.lucro-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+  padding-left: 8px; /* Alinha levemente com o início do gráfico */
+}
+
+.lucro-titulo {
+  color: #00a3e0;
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.filtros-container {
+  display: flex;
+  gap: 10px;
+}
+
+.seletor-filtro {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.seletor-filtro .seta {
+  font-size: 0.65rem;
+  color: #555555;
+}
+
+/* ==========================================================
+   3. CAIXA DO GRÁFICO (TOTALMENTE ESTICADA NO DESKTOP)
+   ========================================================== */
+.grafico-wrapper {
+  position: relative;
+  width: 100%;
+  height: 550px; /* 👈 Aumentado para 550px para manter a proporção visual, já que ficou muito largo */
+  background-color: #01040f;
+  border-radius: 12px;
+  padding: 24px 20px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ==========================================================
+   4. RESPONSIVIDADE (SE ADAPTA AUTOMATICAMENTE EM TELAS MENORES)
+   ========================================================== */
+@media (max-width: 1200px) {
+  .grafico-wrapper {
+    height: 450px; /* Monitores menores ou tablets deitados */
+  }
+}
+
+@media (max-width: 768px) {
+  .lucro-page {
+    padding: 16px;
+  }
+
+  .container-lucro-wrapper {
+    width: 100%; /* No celular usa 100% normal */
+  }
+
+  .lucro-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-left: 0;
+  }
+
+  .grafico-wrapper {
+    height: 320px; /* Altura compacta para smartphones */
+    padding: 12px 8px;
+  }
+}

@@ -1,0 +1,458 @@
+/* ==========================================================
+   1. ESTRUTURA DO DASHBOARD (DESKTOP)
+   ========================================================== */
+.vendas-page {
+  background-color: #00030c;
+  min-height: 50vh;
+  padding: 30px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.vendas-titulo {
+  color: #00a3e0;
+  font-size: 1.8rem;
+  margin: 0 0 25px 0;
+  font-weight: bold;
+}
+
+.dashboard-wrapper {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  max-width: 1250px;
+}
+
+.grafico-vendas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.meses-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #ffffff;
+  padding: 0 4px;
+}
+
+.meses-header span {
+  width: 70px;
+  text-align: left;
+}
+
+.grade-meses {
+  display: flex;
+  gap: 10px;
+}
+
+.coluna-mes-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.mes-label-mobile {
+  display: none; /* Escondido no Desktop */
+}
+
+.coluna-mes {
+  display: grid;
+  grid-template-columns: repeat(4, 16px);
+  grid-auto-rows: 16px;
+  gap: 6px;
+}
+
+/* ==========================================================
+   2. ELEMENTOS DE INTERAÇÃO (QUADRADOS DO HISTÓRICO)
+   ========================================================== */
+.dia-bloco {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.dia-bloco:hover {
+  transform: scale(1.25);
+  z-index: 50;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Paleta de Cores de Intensidade */
+.v-zero   { background-color: #1e2530; }
+.v-ate2   { background-color: #d6e6ff; }
+.v-ate5   { background-color: #6cb6ff; }
+.v-ate10  { background-color: #008be3; }
+.v-ate14  { background-color: #9bfba9; }
+.v-mais15 { background-color: #00e600; }
+
+/* ==========================================================
+   3. CORREÇÃO DO MENU SUSPENSO (TOOLTIP DESKTOP)
+   ========================================================== */
+.menu-suspenso-produtos {
+  display: none;
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px 14px;
+  width: max-content;
+  min-width: 240px;
+  max-width: 320px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.95);
+  z-index: 100000 !important;
+  pointer-events: none;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.dia-bloco:hover .menu-suspenso-produtos {
+  display: block;
+}
+
+.tooltip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #00a3e0;
+  font-weight: bold;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tooltip-data {
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+.menu-suspenso-produtos ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-suspenso-produtos li {
+  font-size: 0.85rem;
+  color: #f8fafc;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.menu-suspenso-produtos li:last-child {
+  border-bottom: none;
+}
+
+.sem-vendas {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ==========================================================
+   4. PAINEL LATERAL DE ANOS & FOOTER
+   ========================================================== */
+.painel-anos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 180px;
+}
+
+.ano-card {
+  background-color: transparent;
+  color: #ffffff;
+  padding: 14px 24px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.ano-card.active {
+  background-color: #121e33;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.vendas-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1250px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.legenda-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.legenda-box {
+  width: 24px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.btn-detalhes {
+  background-color: #00a3e0;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-detalhes:hover {
+  background-color: #00b4f5;
+}
+
+/* ==========================================================
+   📱 5. ADAPTAÇÃO EXCLUSIVA MOBILE - GRID 3x4 COM LEFTS ADAPTATIVOS
+   ========================================================== */
+@media (max-width: 768px) {
+  .vendas-page {
+    padding: 8px;
+  }
+
+  .vendas-titulo {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .dashboard-wrapper {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .grafico-vendas-container {
+    width: 100%;
+    overflow: visible !important; 
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .vendas-page > .dashboard-wrapper .meses-header {
+    display: none !important;
+  }
+
+  /* Transforma a exibição em Grid 3x4 */
+  .grade-meses {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important; 
+    gap: 28px 12px !important; 
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .coluna-mes-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px; 
+  }
+
+  .mes-label-mobile {
+    display: block !important; 
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: lowercase;
+    text-align: center;
+    margin-bottom: 2px;
+  }
+
+  .coluna-mes {
+    display: grid !important;
+    grid-template-columns: repeat(4, 12px) !important; 
+    grid-auto-rows: 12px; 
+    gap: 3px !important; 
+    width: max-content !important;
+    min-width: unset !important;
+  }
+
+  .dia-bloco {
+    position: relative !important;
+  }
+
+  /* ==========================================================
+     👑 MENU SUSPENSO CONFIGURADO COM SUAS REGRAS DE POSIÇÃO
+     ========================================================== */
+  .menu-suspenso-produtos {
+    display: none;
+    position: absolute !important;
+    bottom: 20px !important; 
+    left: 50% !important; /* Padrão centralizado para os meses do meio (Colunas 2 e 3) */
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    
+    width: 185px !important; 
+    min-width: 185px !important;
+    max-width: 185px !important;
+    
+    background-color: #0f172a !important;
+    border: 1px solid #334155 !important;
+    border-radius: 8px !important;
+    padding: 8px 10px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9) !important;
+    z-index: 999999 !important;
+    box-sizing: border-box;
+    
+    /* 🔒 TRAVA TOTAL CONTRA SCROLL INTERNO */
+    height: auto !important;
+    max-height: none !important; 
+    overflow: visible !important;   
+  }
+
+  /* 👈 CANTO ESQUERDO (Jan, Mai, Set) -> Coluna 1 do Grid 
+     Aplica o left positivo de 320% empurrando o menu para o meio exato */
+  .grade-meses .coluna-mes-wrapper:nth-child(4n+1) .menu-suspenso-produtos {
+    left: 390% !important;
+    transform: translateX(-50%) !important;
+  }
+
+  /* 👉 CANTO DIREITO (Abr, Ago, Dez) -> Coluna 4 do Grid 
+     Aplica o left negativo de -320% puxando o menu para o meio exato */
+  .grade-meses .coluna-mes-wrapper:nth-child(4n) .menu-suspenso-produtos {
+    left: -380% !important;
+    transform: translateX(-50%) !important;
+  }
+
+  /* Elementos internos do Tooltip Mobile */
+  .tooltip-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    font-size: 0.8rem !important; 
+    color: #00a3e0 !important;
+    margin-bottom: 6px !important; 
+    padding-bottom: 4px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+
+  .tooltip-data {
+    color: #94a3b8 !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+  }
+
+  .menu-suspenso-produtos ul {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important; 
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .menu-suspenso-produtos li {
+    font-size: 0.75rem !important; 
+    line-height: 1.3 !important;  
+    white-space: normal !important; 
+    word-break: normal !important;
+    color: #f8fafc !important;
+    text-align: left !important;
+    padding: 2px 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  }
+
+  .menu-suspenso-produtos li:last-child {
+    border-bottom: none !important;
+  }
+
+  .sem-vendas {
+    font-size: 0.75rem !important;
+  }
+
+  /* SELETOR DE ANOS HORIZONTAL */
+  .painel-anos {
+    flex-direction: row !important;
+    width: 100%;
+    gap: 6px;
+    background-color: #090d16;
+    padding: 4px;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  .ano-card {
+    padding: 6px 2px !important; 
+    font-size: 0.9rem !important; 
+    text-align: center !important;
+    flex: 1 1 0px !important;
+  }
+
+  /* LEGENDA ADAPTADA */
+  .vendas-footer {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+    width: 100%;
+    margin-top: 5px;
+  }
+
+  .legenda-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 10px;
+    width: 100%;
+  }
+
+  .legenda-item {
+    font-size: 0.75rem;
+    gap: 4px;
+  }
+
+  .legenda-box {
+    width: 12px;
+    height: 12px;
+  }
+
+  .btn-detalhes {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .mes-label-mobile {
+    display: none !important;
+  }
+}

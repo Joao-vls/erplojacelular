@@ -1,0 +1,139 @@
+<div class="gastos-page">
+  
+  <div class="gastos-header">
+    <h2 class="gastos-titulo">Gastos</h2>
+    <div class="filtros-container">
+      <div class="seletor-filtro">Mensal <span class="seta">▼</span></div>
+      <div class="seletor-filtro">{{ anoSelecionado() }} <span class="seta">▼</span></div>
+      <div class="seletor-filtro">{{ mesSelecionado() }} <span class="seta">▼</span></div>
+    </div>
+  </div>
+
+  <div class="dashboard-gastos">
+    
+    <div class="coluna-gastos">
+      <div class="barra-vertical fixos">FIXOS</div>
+      
+      <div class="conteudo-coluna-flex">
+        <div class="scroll-bloco-gastos">
+          <div class="lista-cards">
+            @for (gasto of listaGastosFixos(); track gasto.id) {
+              
+              @if (gastoEditandoId() === gasto.id) {
+                <div class="gasto-card editando-modo">
+                  <div class="card-topo">
+                    <input type="text" class="input-inline-gasto input-desc" [(ngModel)]="gastoForm().descricao">
+                    <div class="acoes-gasto-inline">
+                      <button class="btn-gasto-acao" (click)="salvarGastoInline()">✔️</button>
+                      <button class="btn-gasto-acao" (click)="cancelarAcaoInline()">❌</button>
+                      <button class="btn-gasto-acao lixo" (click)="excluirGastoInline(gasto)">🗑️</button>
+                    </div>
+                  </div>
+                  <input type="number" class="input-inline-gasto input-val" [(ngModel)]="gastoForm().valor">
+                </div>
+              } @else {
+                <div class="gasto-card">
+                  <div class="card-topo">
+                    <span class="card-nome">{{ gasto.descricao }}</span>
+                    <button class="btn-editar" (click)="editarGasto(gasto, 'FIXO')">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00a3e0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="card-valor">R$ {{ gasto.valor | number:'1.2-2' }}</div>
+                </div>
+              }
+            }
+
+            @if (gastoEditandoId() === 0 && escopoNovoGasto === 'FIXO') {
+              <div class="gasto-card editando-modo novo-gasto">
+                <div class="card-topo">
+                  <input type="text" class="input-inline-gasto input-desc" placeholder="Nome do Gasto" [(ngModel)]="gastoForm().descricao">
+                  <div class="acoes-gasto-inline">
+                    <button class="btn-gasto-acao" (click)="salvarGastoInline()">✔️</button>
+                    <button class="btn-gasto-acao" (click)="cancelarAcaoInline()">❌</button>
+                  </div>
+                </div>
+                <input type="number" class="input-inline-gasto input-val" placeholder="0.00" [(ngModel)]="gastoForm().valor">
+              </div>
+            }
+          </div>
+        </div>
+        
+        <div class="coluna-footer">
+          <div class="total-box">R$ {{ totalFixos() }}</div>
+          @if (gastoEditandoId() === null) {
+            <button class="btn-adicionar" (click)="abrirInsercaoInline('FIXO')">+</button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="coluna-gastos">
+      <div class="barra-vertical variaveis">VARIAVEIS</div>
+      
+      <div class="conteudo-coluna-flex">
+        <div class="filtro-ordenacao-local" (click)="alternarOrdenacaoVariaveis()">
+          Filtro : <span class="ordenacao-alvo">{{ tipoOrdenacaoVariaveis() }} ▼</span>
+        </div>
+
+        <div class="scroll-bloco-gastos">
+          <div class="lista-cards grid-duplo">
+            @for (gasto of listaGastosVariaveis(); track gasto.id) {
+              
+              @if (gastoEditandoId() === gasto.id) {
+                <div class="gasto-card editando-modo">
+                  <div class="card-topo">
+                    <input type="text" class="input-inline-gasto input-desc" [(ngModel)]="gastoForm().descricao">
+                    <div class="acoes-gasto-inline">
+                      <button class="btn-gasto-acao" (click)="salvarGastoInline()">✔️</button>
+                      <button class="btn-gasto-acao" (click)="cancelarAcaoInline()">❌</button>
+                      <button class="btn-gasto-acao lixo" (click)="excluirGastoInline(gasto)">🗑️</button>
+                    </div>
+                  </div>
+                  <input type="number" class="input-inline-gasto input-val" [(ngModel)]="gastoForm().valor">
+                </div>
+              } @else {
+                <div class="gasto-card">
+                  <div class="card-topo">
+                    <span class="card-nome">{{ gasto.descricao }}</span>
+                    <button class="btn-editar" (click)="editarGasto(gasto, 'VARIAVEL')">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00a3e0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="card-valor">R$ {{ gasto.valor | number:'1.2-2' }}</div>
+                </div>
+              }
+            }
+
+            @if (gastoEditandoId() === 0 && escopoNovoGasto === 'VARIAVEL') {
+              <div class="gasto-card editando-modo novo-gasto">
+                <div class="card-topo">
+                  <input type="text" class="input-inline-gasto input-desc" placeholder="Nome do Gasto" [(ngModel)]="gastoForm().descricao">
+                  <div class="acoes-gasto-inline">
+                    <button class="btn-gasto-acao" (click)="salvarGastoInline()">✔️</button>
+                    <button class="btn-gasto-acao" (click)="cancelarAcaoInline()">❌</button>
+                  </div>
+                </div>
+                <input type="number" class="input-inline-gasto input-val" placeholder="0.00" [(ngModel)]="gastoForm().valor">
+              </div>
+            }
+          </div>
+        </div>
+        
+        <div class="coluna-footer full-width">
+          <div class="total-box">R$ {{ totalVariaveis() }}</div>
+          @if (gastoEditandoId() === null) {
+            <button class="btn-adicionar" (click)="abrirInsercaoInline('VARIAVEL')">+</button>
+          }
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

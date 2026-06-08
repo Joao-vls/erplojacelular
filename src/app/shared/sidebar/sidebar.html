@@ -1,0 +1,21 @@
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-placeholder">⚡</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    @for (item of menuItems(); track item.label) {
+      <a [routerLink]="item.route" 
+         routerLinkActive="active-route" 
+         class="nav-item">
+        <span class="icon">{{ item.icon }}</span>
+        <span>{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <span class="version">{{ appVersion() }}</span>
+    <span class="username">{{ usuarioLogado() }}</span>
+  </div>
+</aside>

@@ -1,0 +1,363 @@
+/* ==========================================================
+   1. LAYOUT DA TELA DE CLIENTES (MODO DASHBOARD)
+   ========================================================== */
+.clientes-page {
+  background-color: #00030c;
+  min-height: 100vh;
+  padding: 30px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.tabela-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 0.3fr;
+  max-width: 1100px;
+  padding: 0 24px 12px 24px;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.cliente-row-group {
+  max-width: 1100px;
+  margin-bottom: 12px;
+}
+
+.cliente-card {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 0.3fr;
+  align-items: center;
+  background-color: #e2e8f0;
+  color: #000000;
+  padding: 16px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: background-color 0.2s;
+}
+
+.cliente-card:hover {
+  background-color: #f1f5f9;
+}
+
+.arrow-icon {
+  color: #00a3e0;
+  font-size: 1.2rem;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.arrow-icon.open {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================
+   CORREÇÃO DO MENU SUSPENSO / GAVETA OCULTA ANIMADA
+   ========================================================== */
+.gaveta-container {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  background-color: #e2e8f0;
+  margin-top: -20px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  
+  /* Correção: Esconde o conteúdo interno quando não estiver ativo */
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows 0.25s ease-out, 
+              visibility 0.25s ease-out, 
+              opacity 0.25s ease-out;
+}
+
+.gaveta-container.aberta {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.gaveta-historico {
+  min-height: 0;
+  padding: 35px 24px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.historico-linha {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 1fr;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #000000;
+  padding: 4px 0;
+}
+
+.checkbox-custom {
+  margin-right: 12px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #00a3e0;
+}
+
+/* FOOTER DA GAVETA - SELETORES GEOMÉTRICOS DE MODELO */
+.gaveta-acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  border-top: 2px solid rgba(0, 0, 0, 0.08);
+  padding-top: 15px;
+}
+
+.impressao-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.mini-formatos-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 28px;
+}
+
+.mini-card {
+  background-color: #94a3b8;
+  border: 1.5px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mini-card:hover {
+  background-color: #64748b;
+}
+
+.mini-card.active {
+  background-color: #00a3e0;
+  box-shadow: 0 0 6px rgba(0, 163, 224, 0.4);
+}
+
+/* Proporções fiéis das miniaturas */
+.m-horiz { width: 26px; height: 18px; }
+.m-vert  { width: 18px; height: 24px; }
+.m-nota  { width: 12px; height: 24px; }
+
+.btn-acao-historico {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: transform 0.1s;
+}
+
+.btn-acao-historico:hover {
+  transform: scale(1.1);
+}
+
+
+/* ==========================================================
+   2. ELEMENTOS DO RECIBO OCULTOS NA TELA PADRÃO
+   ========================================================== */
+.recibo-impressao-container {
+  display: none;
+}
+
+
+/* ==========================================================
+   3. CONFIGURAÇÃO DE IMPRESSÃO RADICAL (ESTILO COMPLETO PDV)
+   ========================================================== */
+@media print {
+  
+  /* Remove margens nativas, URLs e cabeçalhos do navegador */
+  @page {
+    margin: 0 !important;
+    size: auto;
+  }
+
+  /* Oculta absolutamente toda a estrutura web escura e componentes adjacentes */
+  html, body, app-root, .app-layout, .clientes-page, main, aside, .sidebar, app-sidebar, .tabela-header, .cliente-row-group {
+    display: none !important;
+    visibility: hidden !important;
+    background: #ffffff !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Isola o bloco independente do recibo na folha física */
+  .recibo-impressao-container {
+    display: block !important;
+    visibility: visible !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .recibo-impressao-container * {
+    visibility: visible !important;
+  }
+
+  /* Estruturação interna do papel baseado no layout do PDV */
+  .recibo-folha {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    page-break-inside: avoid;
+  }
+
+  /* Redimensionamento milimétrico dinâmico de impressão */
+  .layout-vertical {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    padding: 20mm !important;
+  }
+
+  .layout-horizontal {
+    width: 297mm !important;
+    min-height: 210mm !important;
+  }
+
+  .layout-nota {
+    width: 80mm !important;
+    padding: 5mm !important;
+    font-size: 11px !important;
+  }
+
+  /* Elementos internos do espelho do Recibo */
+  .recibo-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    border-bottom: 2px solid #0056b3 !important;
+    padding-bottom: 15px !important;
+    margin-bottom: 15px !important;
+    flex-direction: row !important;
+  }
+
+  .tag-recibo {
+    display: inline-block !important;
+    border: 2px solid #0056b3 !important;
+    padding: 6px 20px !important;
+    font-weight: bold !important;
+    font-size: 1.1rem !important;
+  }
+
+  .dados-loja {
+    text-align: center !important;
+    font-size: 0.85rem !important;
+  }
+
+  .logo-recibo {
+    display: block !important;
+    width: 60px !important;
+    height: 60px !important;
+    background-color: #0056b3 !important;
+    border-radius: 50% !important;
+  }
+
+  .bloco-info {
+    margin-bottom: 15px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .bloco-info h4 {
+    color: #0056b3 !important;
+    margin: 0 0 4px 0 !important;
+    font-size: 0.95rem !important;
+    font-weight: bold !important;
+  }
+
+  .grid-itens {
+    width: 100% !important;
+    margin-top: 20px !important;
+  }
+
+  .grid-header {
+    display: grid !important;
+    grid-template-columns: 0.5fr 3fr 1.5fr 1.5fr !important;
+    font-weight: bold !important;
+    border-bottom: 1px solid #0056b3 !important;
+    padding-bottom: 6px !important;
+  }
+
+  .grid-header span:last-child {
+    background-color: #0056b3 !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    padding: 2px 0 !important;
+  }
+
+  .grid-linha {
+    display: grid !important;
+    grid-template-columns: 0.5fr 3fr 1.5fr 1.5fr !important;
+    padding: 8px 0 !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+  }
+
+  /* Ocultação estrita de itens desmarcados da via física */
+  .grid-linha.nao-imprimir {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .recibo-total-box {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-top: 15px !important;
+    color: #0056b3 !important;
+    font-weight: bold !important;
+  }
+
+  .assinaturas {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-top: 50px !important;
+    flex-direction: row !important;
+  }
+
+  .linha-ass {
+    border-top: 1px solid #000000 !important;
+    width: 40% !important;
+    text-align: center !important;
+    font-size: 0.85rem !important;
+    padding-top: 5px !important;
+  }
+
+  .recibo-footer-data {
+    text-align: center !important;
+    margin-top: 30px !important;
+    font-weight: bold !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* Força a injeção dos backgrounds azuis e pretos originais do CSS */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

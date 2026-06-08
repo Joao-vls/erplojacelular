@@ -1,0 +1,388 @@
+/* Container Principal do PDV */
+.pdv-page {
+  background-color: #00030c;
+  min-height: 100vh;
+  padding: 30px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  display: grid;
+  grid-template-columns: 450px 1fr; /* Coluna esquerda fixa, recibo expande */
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   PAINEL ESQUERDO: INPUTS E CONFIGURAÇÕES
+   ========================================================== */
+.painel-config {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.secao-titulo {
+  color: #00a3e0;
+  font-size: 1.5rem;
+  margin: 0 0 10px 0;
+  font-weight: bold;
+}
+
+/* Customização de Inputs e Selects */
+.input-custom {
+  width: 100%;
+  background-color: #010a15;
+  border: 2px solid #00a3e0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #ffffff;
+  font-size: 1rem;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.input-custom::placeholder {
+  color: #a0aec0;
+  font-weight: bold;
+}
+
+/* Linhas com múltiplos inputs menores */
+.flex-row {
+  display: flex;
+  gap: 15px;
+}
+
+.field-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* Botões do Painel Esquerdo */
+.btn-adicionar-outro {
+  background-color: #00a3e0;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  text-align: left;
+  width: fit-content;
+}
+
+.acoes-footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-salvar {
+  background-color: #00a3e0;
+  color: #ffffff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+/* ==========================================================
+   PAINEL DIREITO: SELEÇÃO DE MODELO E RENDER DO RECIBO
+   ========================================================== */
+.painel-recibo-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Seletor de Modelo (Miniaturas no topo) */
+.modelo-seletor-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  align-self: flex-start;
+}
+
+.modelo-opcoes {
+  display: flex;
+  gap: 12px;
+}
+
+/* Miniaturas idênticas aos retângulos brancos da imagem */
+.miniatura-card {
+  background-color: #e2e8f0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.miniatura-card.active {
+  border-color: #00a3e0;
+  box-shadow: 0 0 10px rgba(0, 163, 224, 0.5);
+}
+
+.mini-horiz { width: 45px; height: 30px; }
+.mini-vert  { width: 35px; height: 45px; }
+.mini-nota  { width: 25px; height: 45px; }
+
+
+/* ==========================================================
+   ESTRUTURA INTERNA DO RECIBO BRANCO
+   ========================================================== */
+.recibo-folha {
+  background-color: #e2e8f0; /* Fundo esbranquiçado/cinza claro */
+  color: #000000;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  transition: all 0.3s ease; /* Transição suave ao mudar o tamanho */
+}
+
+/* REQUISITO: DINÂMICA DE TRÊS VERSÕES */
+.layout-vertical {
+  width: 550px;
+  min-height: 650px;
+}
+
+.layout-horizontal {
+  width: 750px;
+  min-height: 480px;
+}
+
+.layout-nota {
+  width: 320px; /* Estilo cupom fiscal de bobina térmica */
+  min-height: 600px;
+  font-size: 0.85rem;
+  padding: 15px;
+}
+
+/* Elementos do Recibo */
+.recibo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #0056b3;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.tag-recibo {
+  border: 2px solid #0056b3;
+  padding: 6px 20px;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.dados-loja {
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.logo-recibo {
+  width: 60px;
+  height: 60px;
+  background-color: #0056b3;
+  border-radius: 50%;
+}
+
+.bloco-info {
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.bloco-info h4 {
+  color: #0056b3;
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+}
+
+/* Grade de Itens interna do Recibo */
+.grid-itens {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.grid-header {
+  display: grid;
+  grid-template-columns: 0.5fr 3fr 1.5fr 1.5fr;
+  background-color: transparent;
+  font-weight: bold;
+  border-bottom: 1px solid #0056b3;
+  padding-bottom: 6px;
+}
+
+.grid-header span:last-child {
+  background-color: #0056b3;
+  color: #ffffff;
+  text-align: center;
+  padding: 2px 0;
+}
+
+.grid-linha {
+  display: grid;
+  grid-template-columns: 0.5fr 3fr 1.5fr 1.5fr;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 0.9rem;
+}
+
+.grid-linha span:nth-child(3), .grid-linha span:nth-child(4) {
+  text-align: right;
+  padding-right: 10px;
+}
+
+/* Rodapé do Recibo */
+.recibo-total-box {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  color: #0056b3;
+  font-weight: bold;
+}
+
+.assinaturas {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+  font-size: 0.8rem;
+  border-top: 1px solid transparent;
+}
+
+.linha-ass {
+  border-top: 1px solid #000000;
+  width: 40%;
+  text-align: center;
+  padding-top: 5px;
+}
+
+.recibo-footer-data {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE DA PÁGINA (MOBILE)
+   ========================================================== */
+@media (max-width: 968px) {
+  .pdv-page {
+    grid-template-columns: 1fr; /* Empilha os inputs e o recibo */
+    padding: 15px;
+  }
+  
+  .recibo-folha {
+    width: 100% !important; /* Força o recibo a caber na largura do celular */
+    min-height: auto;
+  }
+}
+/* ==========================================================
+   CONFIGURAÇÃO DE IMPRESSÃO / GERAÇÃO DE PDF INDEPENDENTE
+   ========================================================== */
+/* ==========================================================
+   CONFIGURAÇÃO DE IMPRESSÃO INDEPENDENTE CORRIGIDA
+   ========================================================== */
+@media print {
+  
+  /* 1. Remove os cabeçalhos, rodapés de sistema, URLs e datas nativas do navegador */
+  @page {
+    margin: 0 !important;
+    size: auto;
+  }
+
+  /* 2. Oculta absolutamente tudo que não for o recibo em si */
+  html, body, app-root, .app-layout {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  /* Garante que a barra lateral e o painel de inputs sumam por completo */
+  app-sidebar,
+  .sidebar,
+  .painel-config,
+  .modelo-seletor-container,
+  .sacola-itens-container,
+  .acoes-footer,
+  main:not(.painel-recibo-preview) {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 3. Isola e centraliza o container do preview para a folha de papel */
+  .painel-recibo-preview {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* 4. Reseta o posicionamento físico da folha do recibo */
+  .recibo-folha {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    page-break-inside: avoid;
+  }
+
+  /* Ajustes milimétricos específicos para cada modo selecionado */
+  .layout-vertical {
+    width: 210mm !important;   /* Força largura padrão A4 */
+    min-height: 297mm !important;
+    padding: 20mm !important;  /* Margem limpa interna */
+  }
+
+  .layout-horizontal {
+    width: 297mm !important;   /* Força A4 Paisagem */
+    min-height: 210mm !important;
+    padding: 20mm !important;
+  }
+
+  .layout-nota {
+    width: 80mm !important;    /* Perfeito para impressora térmica de bobina */
+    padding: 5mm !important;
+    font-size: 12px !important;
+  }
+
+  /* Força o navegador a renderizar as cores dos fundos dos blocos (ex: cabeçalho azul do valor) */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

@@ -1,0 +1,75 @@
+<div class="estoque-page">
+  
+  @for (bloco of categoriasComProdutos(); track bloco.id) {
+    <section class="categoria-bloco">
+      <h2 class="categoria-titulo">{{ bloco.nome }}</h2>
+
+      <div class="tabela-header">
+        <span>Nome</span>
+        <span>Valor Compra</span>
+        <span>Valor Venda</span>
+        <span>Estoque</span>
+        <span>Cod.</span>
+        <span></span>
+      </div>
+
+      <div class="scroll-container">
+        @for (prod of bloco.produtos; track prod.id) {
+          
+          @if (produtoEditandoId() === prod.id) {
+            <div class="produto-card editando-modo">
+              <span class="prod-nome">
+                <input type="text" class="input-inline input-nome" [(ngModel)]="produtoForm().nome">
+              </span>
+              <span><input type="number" class="input-inline" [(ngModel)]="produtoForm().valorCompra"></span>
+              <span><input type="number" class="input-inline" [(ngModel)]="produtoForm().valorVenda"></span>
+              <span><input type="number" class="input-inline" [(ngModel)]="produtoForm().estoque"></span>
+              <span><input type="text" class="input-inline" [(ngModel)]="produtoForm().codigo"></span>
+              
+              <div class="acoes-edicao-container">
+                <button class="btn-acao-inline" (click)="salvarProduto()" title="Salvar">✔️</button>
+                <button class="btn-acao-inline" (click)="cancelarEdicao()" title="Cancelar">❌</button>
+                <button class="btn-acao-inline btn-excluir-lixo" (click)="excluirProduto(prod)" title="Excluir">🗑️</button>
+              </div>
+            </div>
+          } @else {
+            <div class="produto-card">
+              <span class="prod-nome">{{ prod.nome }}</span>
+              <span>{{ prod.valorCompra | currency:'BRL' }}</span>
+              <span>{{ prod.valorVenda | currency:'BRL' }}</span>
+              <span>{{ prod.estoque }}</span>
+              <span>{{ prod.codigo }}</span>
+              <button class="btn-editar" (click)="editarProduto(prod)" title="Editar">✏️</button>
+            </div>
+          }
+        }
+
+        @if (produtoEditandoId() === 0 && produtoForm().categoriaId === bloco.id) {
+          <div class="produto-card editando-modo">
+            <span class="prod-nome">
+              <input type="text" class="input-inline input-nome" placeholder="Nome do modelo" [(ngModel)]="produtoForm().nome">
+            </span>
+            <span><input type="number" class="input-inline" placeholder="0,00" [(ngModel)]="produtoForm().valorCompra"></span>
+            <span><input type="number" class="input-inline" placeholder="0,00" [(ngModel)]="produtoForm().valorVenda"></span>
+            <span><input type="number" class="input-inline" placeholder="0" [(ngModel)]="produtoForm().estoque"></span>
+            <span><input type="text" class="input-inline" placeholder="Código" [(ngModel)]="produtoForm().codigo"></span>
+            
+            <div class="acoes-edicao-container">
+              <button class="btn-acao-inline" (click)="salvarProduto()" title="Salvar Novo">✔️</button>
+              <button class="btn-acao-inline" (click)="cancelarEdicao()" title="Cancelar Novo">❌</button>
+              </div>
+          </div>
+        }
+      </div>
+
+      <div class="bloco-footer">
+        @if (produtoEditandoId() === null) {
+          <button class="btn-adicionar" (click)="adicionarProduto(bloco.id)">
+            Adicionar
+          </button>
+        }
+      </div>
+    </section>
+  }
+
+</div>

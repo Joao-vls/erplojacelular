@@ -1,0 +1,59 @@
+<div class="dashboard-container">
+ <section class="dashboard-card-box">
+      <div class="vendas-internal-box">
+        <div class="vendas-header-inline">
+          <h2 class="vendas-titulo">Últimas Vendas</h2>
+          <span class="vendas-sub">Geral</span>
+        </div>
+        
+        <div class="vendas-table-wrapper">
+          <table class="vendas-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Cliente</th>
+                <th>Status</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>05/06 14:20</td>
+                <td>CONSUMIDOR FINAL</td>
+                <td><span class="status-badge paga">PAGA</span></td>
+                <td class="valor-venda">350,00R$</td>
+              </tr>
+              <tr>
+                <td>05/06 11:15</td>
+                <td>João Silva</td>
+                <td><span class="status-badge pendente">PENDENTE</span></td>
+                <td class="valor-venda">1.200,00R$</td>
+              </tr>
+              <tr>
+                <td>04/06 18:00</td>
+                <td>CONSUMIDOR FINAL</td>
+                <td><span class="status-badge paga">PAGA</span></td>
+                <td class="valor-venda">85,00R$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  <section class="dashboard-card-box">
+      <app-gastos></app-gastos>
+    </section>
+  <section class="dashboard-row-full">
+    <app-lucro-grafico></app-lucro-grafico>
+  </section>
+    <section class="dashboard-row-full">
+    <app-vendas></app-vendas>
+  </section>
+  <div class="dashboard-grid-bottom">
+    
+  
+
+   
+
+  </div>
+</div>

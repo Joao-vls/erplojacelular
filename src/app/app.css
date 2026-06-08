@@ -1,0 +1,23 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  margin-left: 90px; /* Margem padrão para o Desktop */
+  flex-grow: 1;
+  min-height: 100vh;
+  background-color: #00030c; /* Mudado para o fundo escuro do seu app */
+  box-sizing: border-box;
+  transition: margin-left 0.2s ease;
+}
+
+/* ==========================================================
+   Ajuste do conteúdo principal no Mobile
+   ========================================================== */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0 !important; /* Zera a lateral já que a sidebar sumiu dali */
+    padding-bottom: 75px; /* Empurra o conteúdo para cima para a bottombar não cobrir nada */
+  }
+}

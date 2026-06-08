@@ -1,0 +1,94 @@
+@for (cliente of clientes(); track cliente.id) {
+
+  <div
+    class="cliente-card"
+    [class.active]="clienteExpandidoId() === cliente.id"
+    (click)="toggleCliente(cliente.id)">
+
+    <span>{{ cliente.nome }}</span>
+    <span>{{ cliente.endereco }}</span>
+    <span>{{ cliente.cpf }}</span>
+    <span>{{ cliente.telefone }}</span>
+
+    <span
+      class="arrow-icon"
+      [class.open]="clienteExpandidoId() === cliente.id">
+
+      ▼
+
+    </span>
+
+  </div>
+
+  <div
+    class="gaveta-container"
+    [class.aberta]="clienteExpandidoId() === cliente.id">
+
+    <div class="gaveta-historico">
+
+      @for (venda of cliente.vendas ?? []; track venda.id) {
+
+        <div class="historico-linha">
+
+          <span>
+
+            <input
+              type="checkbox"
+              class="checkbox-custom"
+              [ngModel]="isVendaSelecionada(venda.id)"
+              (ngModelChange)="alterarSelecao(venda.id, $event)"
+              (click)="$event.stopPropagation()">
+
+            <strong>
+              Venda #{{ venda.id }}
+            </strong>
+
+          </span>
+
+          <span>
+            {{ venda.valorTotal | number:'1.2-2' }} R$
+          </span>
+
+          <span>
+            {{ obterQuantidadeItens(venda) }}
+          </span>
+
+          <span>
+            {{ venda.dataVenda | date:'dd/MM/yy' }}
+          </span>
+
+        </div>
+
+      }
+
+      <div class="gaveta-acoes">
+
+        <div class="impressao-wrapper">
+
+          <button
+            class="btn-acao-historico"
+            (click)="reimprimirRecibo(cliente); $event.stopPropagation()"
+            title="Reimprimir vendas selecionadas">
+
+            🖨️ Imprimir
+
+          </button>
+
+        </div>
+
+        <button
+          class="btn-acao-historico"
+          (click)="deletarVendasSelecionadas(cliente.id); $event.stopPropagation()"
+          title="Excluir vendas selecionadas">
+
+          🗑️ Excluir
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

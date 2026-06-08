@@ -1,0 +1,6 @@
+export enum StatusVenda {
+  PENDENTE = 'PENDENTE',
+  PAGA = 'PAGA',
+  CANCELADA = 'CANCELADA',
+  CONCLUIDA = 'CONCLUIDA'
+}
